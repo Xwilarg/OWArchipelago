@@ -1,0 +1,82 @@
+{
+  "Control": [
+    "Antarctic Peninsula",
+    "Arena Victoriae",
+    "Busan",
+    "Gogadoro",
+    "Ilios",
+    "Lijiang Tower",
+    "Lijiang Tower Lunar New Year",
+    "Nepal",
+    "Oasis",
+    "Samoa"
+  ],
+  "Escort": [
+    "Circuit royal",
+    "Dorado",
+    "Havana",
+    "Junkertown",
+    "Rialto",
+    "Route 66",
+    "Shambali Monastery",
+    "Watchpoint: Gibraltar"
+  ],
+  "Hybrid": [
+    "Blizzard World",
+    "Blizzard World Winter",
+    "Eichenwalde",
+    "Eichenwalde Halloween",
+    "Hollywood",
+    "Hollywood Halloween",
+    "King's Row",
+    "King's Row Winter",
+    "Midtown",
+    "Numbani",
+    "Paraíso"
+  ],
+  "Push": [
+    "Colosseo",
+    "Esperança",
+    "New Queen Street",
+    "Place Lacroix",
+    "Redwood Dam",
+    "Runasapi"
+  ],
+  "Flashpoint": [
+    "Aatlis",
+    "New Junk City",
+    "Suravasa"
+  ],
+  "Clash": [
+    "Hanaoka",
+    "Throne of Anubis"
+  ],
+  "Assault": [
+    "Hanamura",
+    "Hanamura Winter",
+    "Horizon Lunar Colony",
+    "Paris",
+    "Temple of Anubis",
+    "Volskaya Industries"
+  ],
+  "Capture the Flag": [
+    "Ayutthaya",
+    "Busan Downtown Lunar New Year",
+    "Busan Sanctuary Lunar New Year",
+    "Ilios Lighthouse",
+    "Ilios Ruins",
+    "Ilios Well",
+    "Lijiang Control Center",
+    "Lijiang Control Center Lunar New Year",
+    "Lijiang Garden",
+    "Lijiang Garden Lunar New Year",
+    "Lijiang Night Market",
+    "Lijiang Night Market Lunar New Year",
+    "Nepal Sanctum",
+    "Nepal Shrine",
+    "Nepal Village",
+    "Oasis City Center",
+    "Oasis Gardens",
+    "Oasis University"
+  ]
+}

@@ -1,5 +1,5 @@
 from BaseClasses import Item
-from typing import Dict, List
+from typing import Dict, List, Optional
 from dataclasses import dataclass
 
 import pkgutil
@@ -9,14 +9,11 @@ class OverwatchItem(Item):
     game = "Overwatch"
 
 @dataclass
-class Hero:
+class DataItem:
     name: str
-    role: str
-    subrole: str
+    category: str
+    subcategory: Optional[str] = None
 
-def load_heroes() -> List[Hero]:
-    let data orjson.loads(pkgutil.get_data(__name__, "data/heroes.json"))
-    return [Hero(**entry) for entry in data]
-
-def load_maps() -> Dict[str, List[str]]:
-    return orjson.loads(pkgutil.get_data(__name__, "data/maps.json"))
+def load_items(name: str) -> List[DataItem]:
+    data = orjson.loads(pkgutil.get_data(__name__, "data/" + name + ".json"))
+    return [DataItem(**entry) for entry in data]

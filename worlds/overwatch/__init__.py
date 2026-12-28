@@ -1,5 +1,6 @@
 from ..AutoWorld import World
-from .Items import load_items
+from BaseClasses import ItemClassification
+from .Items import OverwatchItem, load_items
 
 HERO_ID_START = 1000
 MAP_ID_START = 2000
@@ -18,10 +19,13 @@ class Overwatch(World):
         {hero.name: i for i, hero in heroes.items()} |
         {level.name: i for i, level in maps.items()}
     )
-    location_name_to_id = {}
+    location_name_to_id = (
+        {f"Win as {hero.name}": i for i, hero in heroes.items()} |
+        {f"Win on {level.name}": i for i, level in maps.items()}
+    )
 
     def __init__(self, world, player: int):
         super(Overwatch, self).__init__(world, player)
 
-    def create_item(self) -> None:
-        pass
+    def create_item(self, name: str) -> None:
+        return OverwatchItem(name, ItemClassification.progression, self.item_name_to_id[name], self.player)

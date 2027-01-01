@@ -1,12 +1,14 @@
 from ..AutoWorld import World
-from BaseClasses import ItemClassification
+from BaseClasses import Region, Location, ItemClassification
 from .Items import OverwatchItem, load_items
 
 HERO_ID_START = 1000
 MAP_ID_START = 2000
 
-heroes = {HERO_ID_START + i: hero for i, hero in enumerate(load_items("heroes"), 1)}
-maps = {MAP_ID_START + i: level for i, level in enumerate(load_items("maps"), 1)}
+raw_heroes = load_items("heroes")
+raw_maps = load_items("maps")
+heroes = {HERO_ID_START + i: hero for i, hero in enumerate(raw_heroes, 1)}
+maps = {MAP_ID_START + i: level for i, level in enumerate(raw_maps, 1)}
 
 class Overwatch(World):
     """
@@ -14,6 +16,8 @@ class Overwatch(World):
     """
 
     game = "Overwatch"
+    origin_region_name = "Overwatch"
+
 
     item_name_to_id = (
         {hero.name: i for i, hero in heroes.items()} |
@@ -27,5 +31,15 @@ class Overwatch(World):
     def __init__(self, world, player: int):
         super(Overwatch, self).__init__(world, player)
 
-    def create_item(self, name: str) -> None:
+    def create_item(self, name: str) -> OverwatchItem:
         return OverwatchItem(name, ItemClassification.progression, self.item_name_to_id[name], self.player)
+
+    def create_regions(self) -> None:
+        base_region = Region("Overwatch", self.player, self.multiworld)
+        self.multiworld.regions.append(base_region)
+
+        base_region.locations.extend(OverwatchLocation(self.player, loc, i, base_region) for loc, i in self.location_name_to_id.items())
+
+
+class OverwatchLocation(Location):
+    game: str = Overwatch.game

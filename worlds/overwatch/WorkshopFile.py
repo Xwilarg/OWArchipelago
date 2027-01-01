@@ -1,2 +1,2 @@
-class WorkshopFile(self):
+class WorkshopFile():
     pass

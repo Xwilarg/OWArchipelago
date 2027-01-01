@@ -140,7 +140,7 @@ rule ("Log match end") {
         Is Match Complete == True;
     }
     actions {
-        Log To Inspector(Custom String("MATCH_END_HERO,{0},{1},{2}", Hero Of(Host PlayerTeam Score(Team Of(Host Player)), Team Score(Opposite Team Of(Team Of(Host Player))) ));
-        Log To Inspector(Custom String("MATCH_END_MAP,{0},{1},{2}", Current Map, Team Score(Opposite Team Of(Team Of(Host Player))), Current Map ));
+        Log To Inspector(Custom String("MATCH_END_HERO,{0},{1},{2}", Hero Of(Host Player), Team Score(Team Of(Host Player)), Team Score(Opposite Team Of(Team Of(Host Player))) ));
+        Log To Inspector(Custom String("MATCH_END_MAP,{0},{1},{2}", Current Map, Team Score(Team Of(Host Player)), Team Score(Opposite Team Of(Team Of(Host Player)))));
     }
 }""".replace("%MAPS%", "\n".join(modes_settings)).replace("%HEROES%", ", ".join(f'Hero({heroes[x].name})' for x in received if x in heroes))

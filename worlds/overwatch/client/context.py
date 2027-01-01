@@ -17,4 +17,4 @@ class OverwatchContext(CommonContext):
 
     def on_package(self, cmd: str, args: dict):
         if cmd == "ReceivedItems":
-            self.ui.panel.refresh()
+            self.ui.workshop_panel.refresh()

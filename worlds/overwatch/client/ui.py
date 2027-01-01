@@ -12,7 +12,8 @@ class OverwatchManager(GameManager):
 
     def build(self) -> Layout:
         layout = super().build()
-        self.add_client_tab("Configuration", WorkshopTrackerPanel(self.ctx))
+        self.workshop_panel = WorkshopTrackerPanel(self.ctx)
+        self.add_client_tab("Configuration", self.workshop_panel)
         return layout
 
 class WorkshopTrackerPanel(MDBoxLayout):

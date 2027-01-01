@@ -10,6 +10,9 @@ INCREASE_STARTING_HEALTH = 8000
 raw_heroes = load_items("heroes")
 raw_maps = load_items("maps")
 
+heroes = {HERO_ID_START + i: hero for i, hero in enumerate(raw_heroes, 1)}
+maps = {MAP_ID_START + i: level for i, level in enumerate(raw_maps, 1)}
+
 class Overwatch(World):
     """
     Overwatch is a hero shooter
@@ -18,9 +21,6 @@ class Overwatch(World):
     game = "Overwatch"
     origin_region_name = "Overwatch"
     base_region: Region
-
-    heroes = {HERO_ID_START + i: hero for i, hero in enumerate(raw_heroes, 1)}
-    maps = {MAP_ID_START + i: level for i, level in enumerate(raw_maps, 1)}
 
     progression_item_names = [x.name for x in raw_heroes + raw_maps]
 
@@ -51,8 +51,8 @@ class Overwatch(World):
         self.item_id_to_item = { i: self.create_item(item) for item, i in self.item_name_to_id.items() }
 
         # We start with a random hero and a random map unlocked
-        starting_hero_id = self.random.choice(list(self.heroes.keys()))
-        starting_map_id = self.random.choice(list(self.maps.keys()))
+        starting_hero_id = self.random.choice(list(heroes.keys()))
+        starting_map_id = self.random.choice(list(maps.keys()))
         self.multiworld.push_precollected(self.item_id_to_item[starting_hero_id])
         self.multiworld.push_precollected(self.item_id_to_item[starting_map_id])
 

@@ -38,14 +38,14 @@ class WorkshopTrackerPanel(MDBoxLayout):
         self.add_widget(self.config_text)
         self.add_widget(MDButton(
             self.copy_button_text,
-            on_release=self.copy_config
+            on_release=self.on_copy_config
         ))
 
     def refresh(self) -> None:
         self.config = get_file(self.ctx)
         self.config_text.text = self.config
-        self.copy_button_text = MDButtonText(text="Copy")
+        self.copy_button_text.text = "Copy"
 
-    def on_copy_config(self) -> None:
+    def on_copy_config(self, _button) -> None:
         Clipboard.copy(self.config)
-        self.copy_button_text = MDButtonText(text="Copied")
+        self.copy_button_text.text = "Copied"

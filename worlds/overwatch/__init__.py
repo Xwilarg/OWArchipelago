@@ -1,7 +1,7 @@
 from ..AutoWorld import World
-from BaseClasses import Region, Location, ItemClassification, Item
+from BaseClasses import Region, Location, ItemClassification
 from .Items import OverwatchItem, load_items
-from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess
+from worlds.LauncherComponents import Component, Type, components, launch_subprocess
 
 HERO_ID_START = 1000
 MAP_ID_START = 2000

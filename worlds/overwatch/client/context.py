@@ -1,5 +1,6 @@
 
 from CommonClient import CommonContext
+from .ui import OverwatchManager
 
 class OverwatchContext(CommonContext):
     game = "Overwatch"
@@ -10,3 +11,6 @@ class OverwatchContext(CommonContext):
             await super(OverwatchContext, self).server_auth(password_requested)
         await self.get_username()
         await self.send_connect()
+
+    def make_gui(self) -> type[OverwatchManager]:
+        return OverwatchManager

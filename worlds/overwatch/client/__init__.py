@@ -1,7 +1,7 @@
 import asyncio
 import Utils
 from typing import Optional
-from CommonClient import logger, server_loop, gui_enabled
+from CommonClient import server_loop, gui_enabled
 from .context import OverwatchContext
 
 def main(connect: Optional[str] = None, password: Optional[str] = None, name: Optional[str] = None):

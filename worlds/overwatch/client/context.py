@@ -1,6 +1,5 @@
 
 from CommonClient import CommonContext
-from .ui import OverwatchManager
 
 class OverwatchContext(CommonContext):
     game = "Overwatch"
@@ -12,5 +11,10 @@ class OverwatchContext(CommonContext):
         await self.get_username()
         await self.send_connect()
 
-    def make_gui(self) -> type[OverwatchManager]:
+    def make_gui(self):
+        from .ui import OverwatchManager
         return OverwatchManager
+
+    def on_package(self, cmd: str, args: dict):
+        if cmd == "ReceivedItems":
+            self.ui.panel.refresh()

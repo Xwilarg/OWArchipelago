@@ -2,7 +2,7 @@ from .context import OverwatchContext
 from NetUtils import NetworkItem
 from .. import MAP_ID_START, HERO_ID_START, heroes, maps
 
-def getFile(ctx: OverwatchContext):
+def get_file(ctx: OverwatchContext):
     received = [item.item for item in ctx.items_received]
 
     return """

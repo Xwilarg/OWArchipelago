@@ -1,5 +1,5 @@
 from ..AutoWorld import World
-from BaseClasses import Region, Location, ItemClassification
+from BaseClasses import Region, Location, ItemClassification, Item
 from .Items import OverwatchItem, load_items
 
 HERO_ID_START = 1000
@@ -7,8 +7,6 @@ MAP_ID_START = 2000
 
 raw_heroes = load_items("heroes")
 raw_maps = load_items("maps")
-heroes = {HERO_ID_START + i: hero for i, hero in enumerate(raw_heroes, 1)}
-maps = {MAP_ID_START + i: level for i, level in enumerate(raw_maps, 1)}
 
 class Overwatch(World):
     """
@@ -17,7 +15,12 @@ class Overwatch(World):
 
     game = "Overwatch"
     origin_region_name = "Overwatch"
+    base_region: Region
 
+    heroes = {HERO_ID_START + i: hero for i, hero in enumerate(raw_heroes, 1)}
+    maps = {MAP_ID_START + i: level for i, level in enumerate(raw_maps, 1)}
+
+    item_id_to_item = {}
 
     item_name_to_id = (
         {hero.name: i for i, hero in heroes.items()} |
@@ -34,12 +37,27 @@ class Overwatch(World):
     def create_item(self, name: str) -> OverwatchItem:
         return OverwatchItem(name, ItemClassification.progression, self.item_name_to_id[name], self.player)
 
+    def create_items(self) -> None:
+        self.item_id_to_item = { i: Item(item, ItemClassification.progression, i, self.player) for item, i in self.item_name_to_id.items() }
+
+        starting_hero_id = self.random.choice(list(self.heroes.keys()))
+        starting_map_id = self.random.choice(list(self.maps.keys()))
+
+        self.multiworld.push_precollected(self.item_id_to_item[starting_hero_id])
+        self.multiworld.push_precollected(self.item_id_to_item[starting_map_id])
+
+        items = {i: item for i, item in self.item_id_to_item.items() if i != starting_hero_id and i != starting_map_id}
+        self.multiworld.itempool.extend(items.values())
+
     def create_regions(self) -> None:
-        base_region = Region("Overwatch", self.player, self.multiworld)
-        self.multiworld.regions.append(base_region)
+        self.base_region = Region("Overwatch", self.player, self.multiworld)
+        self.multiworld.regions.append(self.base_region)
 
-        base_region.locations.extend(OverwatchLocation(self.player, loc, i, base_region) for loc, i in self.location_name_to_id.items())
+        self.base_region.locations.extend(OverwatchLocation(self.player, loc, i, self.base_region) for loc, i in self.location_name_to_id.items())
 
+    def set_rules(self) -> None:
+        for loc in self.base_region.locations:
+            loc.access_rule = lambda state, loc=loc: state.has(self.item_id_to_name[self.location_name_to_id[loc.name]], self.player)
 
 class OverwatchLocation(Location):
     game: str = Overwatch.game

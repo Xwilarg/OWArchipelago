@@ -1,6 +1,7 @@
 from ..AutoWorld import World
 from BaseClasses import Region, Location, ItemClassification, Item
 from .Items import OverwatchItem, load_items
+from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess
 
 HERO_ID_START = 1000
 MAP_ID_START = 2000
@@ -61,7 +62,7 @@ class Overwatch(World):
 
         # Since we took 2 starting items we are now lacking two and are creating 2 fillers to compensate
         # We already have one in item_name_to_id so we just need to add a 2nd one
-        self.multiworld.itempool.append(Item("+5% health", ItemClassification.useful, INCREASE_STARTING_HEALTH, self.player))
+        self.multiworld.itempool.append(self.create_item("+5% health"))
 
     def create_regions(self) -> None:
         # We don't have regions so we just make a default one called Overwatch
@@ -80,3 +81,19 @@ class Overwatch(World):
 
 class OverwatchLocation(Location):
     game: str = Overwatch.game
+
+def launch_client(*args: str) -> None:
+    from .client import main
+    launch_subprocess(main, name="Overwatch Client", args=args)
+
+
+components.insert(
+    0,
+    Component(
+        display_name="Overwatch Client",
+        description="Archipelago client for Overwatch",
+        func=launch_client,
+        component_type=Type.CLIENT,
+        game_name="Overwatch",
+    )
+)

@@ -20,10 +20,23 @@ def main(connect: Optional[str] = None, password: Optional[str] = None, name: Op
 
         return buf.value
 
+    def get_file_new_content(file: str, position: int) -> list[str]:
+        lines = []
+
+        with open(file) as f:
+            for _ in range(position):
+                next(f)
+        for line in f:
+            lines.append(line)
+        return lines
+
+    def parse_game_data(line: str) -> None:
+        pass #TODO
 
     async def check_logs_loop(ctx):
         log_path = get_documents_folder() / "Overwatch" / "Workshop"
         file: str | None = None
+        read_index = 0
 
         while not ctx.exit_event.is_set():
             if ctx.slot != None: # We are connected to a slot
@@ -32,12 +45,17 @@ def main(connect: Optional[str] = None, password: Optional[str] = None, name: Op
 
                 if latest_file != None and latest_file != file:
                     file = latest_file
-                    logger.info(f"Log file found: {latest_file}")
+                    logger.info(f"Following {latest_file}")
+                    read_index = len(get_file_new_content(file, read_index))
+                elif latest_file != None:
+                    new_content = get_file_new_content(file, read_index)
+                    for line in new_content:
+                        parse_game_data(line)
+                        read_index += 1
 
                 if file is None:
                     logger.info(f"Waiting for a game session to start...")
-                pass # TODO
-            await asyncio.sleep(1)
+            await asyncio.sleep(2)
 
     async def _main(connect: Optional[str], password: Optional[str], name: Optional[str]):
         ctx = OverwatchContext(connect, password)

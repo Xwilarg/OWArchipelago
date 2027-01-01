@@ -3,7 +3,7 @@ from CommonClient import CommonContext
 
 class OverwatchContext(CommonContext):
     game = "Overwatch"
-    items_handling = 0b111
+    items_handling = 0b111 # All items
 
     async def server_auth(self, password_requested: bool = False):
         if password_requested and not self.password:

@@ -33,6 +33,10 @@ class Overwatch(World):
         {f"Win as {hero.name}": i for i, hero in heroes.items()} |
         {f"Win on {level.name}": i for i, level in maps.items()}
     )
+    item_name_groups = {
+        "Heroes": [hero.name for hero in heroes.values()],
+        "Maps": [map.name for map in maps.values()]
+    }
 
     def __init__(self, world, player: int):
         super(Overwatch, self).__init__(world, player)
@@ -70,6 +74,9 @@ class Overwatch(World):
         # Link locations with their own items to check unlocks
         for loc in self.base_region.locations:
             loc.access_rule = lambda state, loc=loc: state.has(self.item_id_to_name[self.location_name_to_id[loc.name]], self.player)
+
+        # TODO: For now we just need to win with 20 heroes, to change
+        self.multiworld.completion_condition[self.player] = lambda state: state.has_group("Heroes", self.player, 20)
 
 class OverwatchLocation(Location):
     game: str = Overwatch.game

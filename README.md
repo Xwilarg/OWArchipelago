@@ -25,7 +25,10 @@ This is from where you'll play
   - Inside the game, in the main settings page, click on the orange Import Settings button (next to Share and Copy Settings)
     - If the button doesn't show, it means the game data aren't copied in your clipboard properly
 - Click the Back button
-- Be sure to add AIs 
+- Be sure to add AIs and choose the right team
+  - Things were balanced for AI in lethal difficulty but feel free to choose another one if it make the experience better for you
+  - On Escort and Hybrid maps, choose Team 2 as it is the attacking one and some checks are related to attack
+    - If you switch team once bots are already in the game, be sure that the teams compositions are still balanced afterward
 
 ## AI Disclosure
 For this project I'm mainly using AI for code review and understanding how Archipelago code / OW workshop files work, some JSON data files (files containing list of maps, heroes, etc...) are generated from AI \

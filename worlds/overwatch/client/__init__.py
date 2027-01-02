@@ -38,6 +38,9 @@ def main(connect: Optional[str] = None, password: Optional[str] = None, name: Op
         data = line[11:].replace("\n", "").split(",")
         match data[0]:
             case "MATCH_END_HERO":
+                if int(data[2]) <= int(data[3]): # Loss or draw
+                    return
+
                 hero_id = next((i for i, hero in heroes.items() if hero.name == data[1]), None)
 
                 if hero_id == None:
@@ -48,10 +51,14 @@ def main(connect: Optional[str] = None, password: Optional[str] = None, name: Op
                     logger.warning(f"Player hero was {data[1]} but this item wasn't unlocked yet")
                     return
 
+
                 await ctx.check_locations([ hero_id ])
                 return
 
             case "MATCH_END_MAP":
+                if int(data[2]) <= int(data[3]): # Loss or draw
+                    return
+
                 level_id = next((i for i, level in maps.items() if level.name == data[1]), None)
 
                 if level_id == None:
@@ -84,7 +91,7 @@ def main(connect: Optional[str] = None, password: Optional[str] = None, name: Op
 
     async def check_logs_loop(ctx: OverwatchContext):
         try:
-            check_logs_loop_inner(ctx)
+            await check_logs_loop_inner(ctx)
         except Exception as e:
             logger.error(f"Failed to run logs loop: {e}")
 
@@ -110,12 +117,12 @@ def main(connect: Optional[str] = None, password: Optional[str] = None, name: Op
                             logger.info(f"New log file found {latest_file}")
                             new_content = get_file_new_content(file, 0)
                             for line in new_content:
-                                parse_game_data(ctx, line)
+                                await parse_game_data(ctx, line)
                             read_index = len(new_content)
                         else: # Reading logs of an ongoing match
                             new_content = get_file_new_content(file, read_index)
                             for line in new_content:
-                                parse_game_data(ctx, line)
+                                await parse_game_data(ctx, line)
                                 read_index += 1
             except Exception as e:
                 logger.error(f"An exception was throw inside logs loop: {e}")
